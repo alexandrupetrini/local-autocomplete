@@ -13,12 +13,13 @@ const MAX_FILE_SETTINGS = 200;
 
 /** Editors that get completions. Output panes, diff views, the commit message box, etc. do not. */
 export const SUPPORTED_DOCUMENTS: vscode.DocumentSelector = [
-  { scheme: 'file' },
-  { scheme: 'untitled' },
-  { scheme: 'vscode-notebook-cell' },
-  { scheme: 'vscode-remote' },
-  { scheme: 'vscode-userdata' },
-  { scheme: 'vscode-vfs' },
+  { scheme: '*' }
+  // { scheme: 'file' },
+  // { scheme: 'untitled' },
+  // { scheme: 'vscode-notebook-cell' },
+  // { scheme: 'vscode-remote' },
+  // { scheme: 'vscode-userdata' },
+  // { scheme: 'vscode-vfs' },
 ];
 
 export function isSupported(document: vscode.TextDocument): boolean {
