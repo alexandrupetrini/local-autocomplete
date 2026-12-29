@@ -11,9 +11,9 @@ export class StatusBar implements vscode.Disposable {
   private error: string | undefined;
 
   constructor(private readonly enablement: EnablementStore) {
-    this.item = vscode.window.createStatusBarItem('localAutocomplete.status', vscode.StatusBarAlignment.Right, 100);
-    this.item.name = 'Local Autocomplete';
-    this.item.command = 'localAutocomplete.showMenu';
+    this.item = vscode.window.createStatusBarItem('localAiAutocomplete.status', vscode.StatusBarAlignment.Right, 100);
+    this.item.name = 'Local AI Autocomplete';
+    this.item.command = 'localAiAutocomplete.showMenu';
     this.disposables.push(
       this.item,
       enablement.onDidChange(() => this.render()),

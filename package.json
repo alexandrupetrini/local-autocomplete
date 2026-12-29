@@ -1,20 +1,20 @@
 {
-  "name": "local-autocomplete",
-  "displayName": "Local Autocomplete",
+  "name": "local-ai-autocomplete",
+  "displayName": "Local AI Autocomplete",
   "description": "Inline code completions from a local LLM (Ollama, LM Studio, llama.cpp, vLLM), switchable per file, per language, or everywhere from the status bar.",
   "version": "0.4.3",
-  "publisher": "ChakyiuLI",
+  "publisher": "alexandrucpetrini",
   "license": "MIT",
   "icon": "images/icon.png",
   "repository": {
     "type": "git",
-    "url": "https://github.com/chakyiu/local-autocomplete.git"
+    "url": "https://github.com/alexandrupetrini/local-autocomplete.git"
   },
   "bugs": {
-    "url": "https://github.com/chakyiu/local-autocomplete/issues"
+    "url": "https://github.com/alexandrupetrini/local-autocomplete/issues"
   },
-  "homepage": "https://github.com/chakyiu/local-autocomplete#readme",
-  "changelog": "https://github.com/chakyiu/local-autocomplete/blob/main/CHANGELOG.md",
+  "homepage": "https://github.com/alexandrupetrini/local-autocomplete#readme",
+  "changelog": "https://github.com/alexandrupetrini/local-autocomplete/blob/main/CHANGELOG.md",
   "engines": {
     "vscode": "^1.90.0"
   },
@@ -50,60 +50,60 @@
   "contributes": {
     "commands": [
       {
-        "command": "localAutocomplete.showMenu",
+        "command": "localAiAutocomplete.showMenu",
         "title": "Show Menu",
-        "category": "Local Autocomplete"
+        "category": "Local AI Autocomplete"
       },
       {
-        "command": "localAutocomplete.toggleFile",
+        "command": "localAiAutocomplete.toggleFile",
         "title": "Toggle for Current File",
-        "category": "Local Autocomplete"
+        "category": "Local AI Autocomplete"
       },
       {
-        "command": "localAutocomplete.toggleLanguage",
+        "command": "localAiAutocomplete.toggleLanguage",
         "title": "Toggle for Current Language",
-        "category": "Local Autocomplete"
+        "category": "Local AI Autocomplete"
       },
       {
-        "command": "localAutocomplete.toggleEverywhere",
+        "command": "localAiAutocomplete.toggleEverywhere",
         "title": "Toggle Everywhere",
-        "category": "Local Autocomplete"
+        "category": "Local AI Autocomplete"
       },
       {
-        "command": "localAutocomplete.selectModel",
+        "command": "localAiAutocomplete.selectModel",
         "title": "Select Model",
-        "category": "Local Autocomplete"
+        "category": "Local AI Autocomplete"
       },
       {
-        "command": "localAutocomplete.triggerCompletion",
+        "command": "localAiAutocomplete.triggerCompletion",
         "title": "Trigger Completion",
-        "category": "Local Autocomplete"
+        "category": "Local AI Autocomplete"
       },
       {
-        "command": "localAutocomplete.generateCommitMessage",
+        "command": "localAiAutocomplete.generateCommitMessage",
         "title": "Generate Commit Message",
         "icon": "$(sparkle)",
-        "category": "Local Autocomplete"
+        "category": "Local AI Autocomplete"
       },
       {
-        "command": "localAutocomplete.setApiKey",
+        "command": "localAiAutocomplete.setApiKey",
         "title": "Set API Key",
-        "category": "Local Autocomplete"
+        "category": "Local AI Autocomplete"
       },
       {
-        "command": "localAutocomplete.forgetFileSettings",
+        "command": "localAiAutocomplete.forgetFileSettings",
         "title": "Forget All Per-File Settings",
-        "category": "Local Autocomplete"
+        "category": "Local AI Autocomplete"
       },
       {
-        "command": "localAutocomplete.showLog",
+        "command": "localAiAutocomplete.showLog",
         "title": "Show Log",
-        "category": "Local Autocomplete"
+        "category": "Local AI Autocomplete"
       }
     ],
     "keybindings": [
       {
-        "command": "localAutocomplete.triggerCompletion",
+        "command": "localAiAutocomplete.triggerCompletion",
         "key": "alt+enter",
         "when": "editorTextFocus"
       }
@@ -111,43 +111,43 @@
     "menus": {
       "commandPalette": [
         {
-          "command": "localAutocomplete.toggleFile",
+          "command": "localAiAutocomplete.toggleFile",
           "when": "editorIsOpen"
         },
         {
-          "command": "localAutocomplete.toggleLanguage",
+          "command": "localAiAutocomplete.toggleLanguage",
           "when": "editorIsOpen"
         },
         {
-          "command": "localAutocomplete.generateCommitMessage",
-          "when": "config.localAutocomplete.commitMessage"
+          "command": "localAiAutocomplete.generateCommitMessage",
+          "when": "config.localAiAutocomplete.commitMessage"
         }
       ],
       "scm/title": [
         {
-          "command": "localAutocomplete.generateCommitMessage",
-          "when": "scmProvider == git && config.localAutocomplete.commitMessage",
+          "command": "localAiAutocomplete.generateCommitMessage",
+          "when": "scmProvider == git && config.localAiAutocomplete.commitMessage",
           "group": "navigation@100"
         }
       ],
       "editor/title": [
         {
-          "command": "localAutocomplete.generateCommitMessage",
-          "when": "editorLangId == git-commit && config.localAutocomplete.commitMessage",
+          "command": "localAiAutocomplete.generateCommitMessage",
+          "when": "editorLangId == git-commit && config.localAiAutocomplete.commitMessage",
           "group": "navigation@100"
         }
       ]
     },
     "configuration": {
-      "title": "Local Autocomplete",
+      "title": "Local AI Autocomplete",
       "properties": {
-        "localAutocomplete.enable": {
+        "localAiAutocomplete.enable": {
           "type": "boolean",
           "default": true,
           "order": 0,
           "markdownDescription": "Turn inline completions on or off everywhere. When off, nothing is sent to the model, whatever the per-language and per-file settings say. Also available from the status bar."
         },
-        "localAutocomplete.disabledLanguages": {
+        "localAiAutocomplete.disabledLanguages": {
           "type": "array",
           "items": {
             "type": "string"
@@ -157,7 +157,7 @@
           "order": 1,
           "markdownDescription": "[Language identifiers](https://code.visualstudio.com/docs/languages/identifiers) where completions are off, for example `markdown` or `plaintext`. A single file can still be turned back on from the status bar menu."
         },
-        "localAutocomplete.provider": {
+        "localAiAutocomplete.provider": {
           "type": "string",
           "enum": [
             "ollama",
@@ -167,35 +167,35 @@
           "markdownEnumDescriptions": [
             "[Ollama](https://ollama.com), through its native `/api/generate` API.",
             "Any server with an OpenAI-style `/v1/completions` endpoint: LM Studio, llama.cpp's `llama-server`, vLLM, LocalAI, …",
-            "A server that answers **only** `/v1/chat/completions` and returns 404 for `/v1/completions`. The prompt is sent as one user message. Made for gateways and proxies, not for good completions: chat models are trained to talk, so set `#localAutocomplete.fimTemplate#` to `custom` and write an instruction prompt."
+            "A server that answers **only** `/v1/chat/completions` and returns 404 for `/v1/completions`. The prompt is sent as one user message. Made for gateways and proxies, not for good completions: chat models are trained to talk, so set `#localAiAutocomplete.fimTemplate#` to `custom` and write an instruction prompt."
           ],
           "default": "ollama",
           "scope": "machine",
           "order": 2,
           "description": "The kind of server that runs the model."
         },
-        "localAutocomplete.endpoint": {
+        "localAiAutocomplete.endpoint": {
           "type": "string",
           "default": "",
           "scope": "machine",
           "order": 3,
-          "markdownDescription": "Base URL of the server, including a path prefix such as `/v1`. Leave empty for the default of `#localAutocomplete.provider#`: `http://127.0.0.1:11434` for Ollama, `http://127.0.0.1:1234/v1` for OpenAI-compatible servers (LM Studio's default; `llama-server` listens on `http://127.0.0.1:8080/v1`)."
+          "markdownDescription": "Base URL of the server, including a path prefix such as `/v1`. Leave empty for the default of `#localAiAutocomplete.provider#`: `http://127.0.0.1:11434` for Ollama, `http://127.0.0.1:1234/v1` for OpenAI-compatible servers (LM Studio's default; `llama-server` listens on `http://127.0.0.1:8080/v1`)."
         },
-        "localAutocomplete.model": {
+        "localAiAutocomplete.model": {
           "type": "string",
           "default": "qwen2.5-coder:1.5b-base",
           "order": 4,
-          "markdownDescription": "Model name as the server knows it. Use a code model trained for fill-in-the-middle, preferably a base (non-instruct) variant. Run **Local Autocomplete: Select Model** to choose from the models on the server."
+          "markdownDescription": "Model name as the server knows it. Use a code model trained for fill-in-the-middle, preferably a base (non-instruct) variant. Run **Local AI Autocomplete: Select Model** to choose from the models on the server."
         },
-        "localAutocomplete.apiKey": {
+        "localAiAutocomplete.apiKey": {
           "type": "string",
           "default": "",
           "scope": "machine",
           "order": 5,
-          "deprecationMessage": "The API key now lives in your keychain. Run \"Local Autocomplete: Set API Key\" and delete this setting.",
+          "deprecationMessage": "The API key now lives in your keychain. Run \"Local AI Autocomplete: Set API Key\" and delete this setting.",
           "markdownDescription": "Deprecated: only read once, to move an existing key into secret storage."
         },
-        "localAutocomplete.fimTemplate": {
+        "localAiAutocomplete.fimTemplate": {
           "type": "string",
           "enum": [
             "auto",
@@ -215,21 +215,21 @@
             "StarCoder, StarCoder2, Granite Code, Stable Code: `<fim_prefix>…<fim_suffix>…<fim_middle>`",
             "CodeGemma: `<|fim_prefix|>…<|fim_suffix|>…<|fim_middle|>`",
             "Codestral: `[SUFFIX]…[PREFIX]…`",
-            "Use `#localAutocomplete.customFimTemplate#`."
+            "Use `#localAiAutocomplete.customFimTemplate#`."
           ],
           "default": "auto",
           "order": 6,
           "markdownDescription": "Fill-in-the-middle prompt format. Each model family is trained on its own special tokens, and a mismatch gives poor or empty completions."
         },
-        "localAutocomplete.customFimTemplate": {
+        "localAiAutocomplete.customFimTemplate": {
           "type": "string",
           "default": "<|fim_prefix|>{prefix}<|fim_suffix|>{suffix}<|fim_middle|>",
           "pattern": "[\\s\\S]*\\{prefix\\}[\\s\\S]*",
           "patternErrorMessage": "The template must contain {prefix}.",
           "order": 7,
-          "markdownDescription": "Prompt used when `#localAutocomplete.fimTemplate#` is `custom`. `{prefix}` is replaced with the code before the cursor and `{suffix}` with the code after it. Add the model's end-of-text tokens to `#localAutocomplete.stopSequences#`."
+          "markdownDescription": "Prompt used when `#localAiAutocomplete.fimTemplate#` is `custom`. `{prefix}` is replaced with the code before the cursor and `{suffix}` with the code after it. Add the model's end-of-text tokens to `#localAiAutocomplete.stopSequences#`."
         },
-        "localAutocomplete.stopSequences": {
+        "localAiAutocomplete.stopSequences": {
           "type": "array",
           "items": {
             "type": "string"
@@ -238,7 +238,7 @@
           "order": 8,
           "markdownDescription": "Extra sequences that end a completion, on top of the ones that come with the prompt format."
         },
-        "localAutocomplete.multiline": {
+        "localAiAutocomplete.multiline": {
           "type": "string",
           "enum": [
             "auto",
@@ -255,7 +255,7 @@
           "order": 9,
           "description": "When completions may span several lines."
         },
-        "localAutocomplete.maxTokens": {
+        "localAiAutocomplete.maxTokens": {
           "type": "integer",
           "default": 128,
           "minimum": 1,
@@ -264,7 +264,7 @@
           "order": 10,
           "description": "Maximum number of tokens to generate per completion."
         },
-        "localAutocomplete.temperature": {
+        "localAiAutocomplete.temperature": {
           "type": "number",
           "default": 0.1,
           "minimum": 0,
@@ -273,7 +273,7 @@
           "order": 11,
           "description": "Sampling temperature. Lower values give more predictable completions."
         },
-        "localAutocomplete.debounceMs": {
+        "localAiAutocomplete.debounceMs": {
           "type": "integer",
           "default": 200,
           "minimum": 0,
@@ -282,16 +282,16 @@
           "order": 12,
           "description": "How long to wait after you stop typing before asking the model, in milliseconds."
         },
-        "localAutocomplete.maxPrefixChars": {
+        "localAiAutocomplete.maxPrefixChars": {
           "type": "integer",
           "default": 4000,
           "minimum": 0,
           "maximum": 100000,
           "scope": "language-overridable",
           "order": 13,
-          "markdownDescription": "Maximum number of characters before the cursor to send as context (roughly 3-4 characters per token). More context can improve completions but makes requests slower, and the prompt has to fit the model's context window: see `#localAutocomplete.maxContextTokens#`."
+          "markdownDescription": "Maximum number of characters before the cursor to send as context (roughly 3-4 characters per token). More context can improve completions but makes requests slower, and the prompt has to fit the model's context window: see `#localAiAutocomplete.maxContextTokens#`."
         },
-        "localAutocomplete.maxSuffixChars": {
+        "localAiAutocomplete.maxSuffixChars": {
           "type": "integer",
           "default": 1000,
           "minimum": 0,
@@ -300,55 +300,55 @@
           "order": 14,
           "description": "Maximum number of characters after the cursor to send as context."
         },
-        "localAutocomplete.stream": {
+        "localAiAutocomplete.stream": {
           "type": "boolean",
           "default": true,
           "order": 15,
-          "markdownDescription": "Read the reply as it is generated and cancel the request as soon as the completion is settled, instead of waiting for the model to spend all of `#localAutocomplete.maxTokens#`. The ghost text still appears in one piece, because VS Code shows a completion all at once, but it appears sooner and the model's remaining work is dropped."
+          "markdownDescription": "Read the reply as it is generated and cancel the request as soon as the completion is settled, instead of waiting for the model to spend all of `#localAiAutocomplete.maxTokens#`. The ghost text still appears in one piece, because VS Code shows a completion all at once, but it appears sooner and the model's remaining work is dropped."
         },
-        "localAutocomplete.timeoutMs": {
+        "localAiAutocomplete.timeoutMs": {
           "type": "integer",
           "default": 30000,
           "minimum": 1000,
           "maximum": 600000,
           "order": 16,
-          "markdownDescription": "How long to wait for the server, in milliseconds. With `#localAutocomplete.stream#` on, this is the wait allowed between pieces of the reply, so a slow start still gets the full time. Loading a model into memory for the first request can take a minute or two."
+          "markdownDescription": "How long to wait for the server, in milliseconds. With `#localAiAutocomplete.stream#` on, this is the wait allowed between pieces of the reply, so a slow start still gets the full time. Loading a model into memory for the first request can take a minute or two."
         },
-        "localAutocomplete.maxContextTokens": {
+        "localAiAutocomplete.maxContextTokens": {
           "type": "integer",
           "default": 8192,
           "minimum": 0,
           "maximum": 1000000,
           "order": 17,
-          "markdownDescription": "The largest context window to ask Ollama to reserve, in tokens (`num_ctx`). It is only sent when the prompt plus `#localAutocomplete.maxTokens#` needs more than Ollama's own default of 4096, so a context you configured in Ollama is never lowered. Ollama cuts the front off a prompt that does not fit, without telling the extension, which is why this matters. Set to 0 to never send it. A bigger window uses more memory and can push the model out of your GPU."
+          "markdownDescription": "The largest context window to ask Ollama to reserve, in tokens (`num_ctx`). It is only sent when the prompt plus `#localAiAutocomplete.maxTokens#` needs more than Ollama's own default of 4096, so a context you configured in Ollama is never lowered. Ollama cuts the front off a prompt that does not fit, without telling the extension, which is why this matters. Set to 0 to never send it. A bigger window uses more memory and can push the model out of your GPU."
         },
-        "localAutocomplete.keepAlive": {
+        "localAiAutocomplete.keepAlive": {
           "type": "string",
           "default": "",
           "order": 18,
           "markdownDescription": "How long Ollama keeps the model loaded after a request: `5m`, `30s`, `-1` to keep it forever, `0` to unload it right away. Leave empty for Ollama's own default of 5 minutes. Only Ollama uses this setting."
         },
-        "localAutocomplete.commitMessage": {
+        "localAiAutocomplete.commitMessage": {
           "type": "boolean",
           "default": true,
           "order": 20,
           "markdownDescription": "Show **Generate Commit Message** and allow the command. When off, the sparkle button, the status bar menu item, and the Command Palette entry are hidden, and the command does not call the model."
         },
-        "localAutocomplete.commitMessageModel": {
+        "localAiAutocomplete.commitMessageModel": {
           "type": "string",
           "default": "",
           "order": 21,
-          "markdownDescription": "Model that drafts commit messages. Leave empty to use `#localAutocomplete.model#`. An instruct model follows the instructions; a base fill-in-the-middle model usually does not, and writes a poor message."
+          "markdownDescription": "Model that drafts commit messages. Leave empty to use `#localAiAutocomplete.model#`. An instruct model follows the instructions; a base fill-in-the-middle model usually does not, and writes a poor message."
         },
-        "localAutocomplete.commitMessageMaxDiffChars": {
+        "localAiAutocomplete.commitMessageMaxDiffChars": {
           "type": "integer",
           "default": 20000,
           "minimum": 1000,
           "maximum": 200000,
           "order": 22,
-          "markdownDescription": "Maximum characters of the staged diff sent when generating a commit message. A longer diff is cut from the end, and the model is told it was cut. Has to fit the context window: see `#localAutocomplete.maxContextTokens#`."
+          "markdownDescription": "Maximum characters of the staged diff sent when generating a commit message. A longer diff is cut from the end, and the model is told it was cut. Has to fit the context window: see `#localAiAutocomplete.maxContextTokens#`."
         },
-        "localAutocomplete.showStatusBar": {
+        "localAiAutocomplete.showStatusBar": {
           "type": "string",
           "enum": [
             "always",
@@ -358,7 +358,7 @@
           "enumDescriptions": [
             "The icon followed by the word Autocomplete.",
             "Just the icon.",
-            "No status bar item. Use the Local Autocomplete commands from the Command Palette instead."
+            "No status bar item. Use the Local AI Autocomplete commands from the Command Palette instead."
           ],
           "default": "always",
           "order": 19,

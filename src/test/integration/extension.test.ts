@@ -10,14 +10,14 @@ const EXTENSION_ID = `${manifest.publisher}.${manifest.name}`;
 const CURSOR = '‸';
 
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
-const settings = () => vscode.workspace.getConfiguration('localAutocomplete');
+const settings = () => vscode.workspace.getConfiguration('localAiAutocomplete');
 
 /** Puts back everything the tests change, including what a failed test left behind. */
 async function resetEnablement(): Promise<void> {
   for (const key of ['enable', 'disabledLanguages', 'model', 'stream', 'maxPrefixChars']) {
     await settings().update(key, undefined, vscode.ConfigurationTarget.Global);
   }
-  await vscode.commands.executeCommand('localAutocomplete.forgetFileSettings');
+  await vscode.commands.executeCommand('localAiAutocomplete.forgetFileSettings');
 }
 
 /** Opens an untitled document with the cursor where `text` has a ‸. */
@@ -61,7 +61,7 @@ async function pickFirstItem(command: string): Promise<void> {
   await running;
 }
 
-describe('Local Autocomplete in VS Code', () => {
+describe('Local AI Autocomplete in VS Code', () => {
   /** Stands in for Ollama: answers every completion with `reply` and records what was asked for. */
   let server: http.Server;
   let reply = '';
@@ -179,11 +179,11 @@ describe('Local Autocomplete in VS Code', () => {
     const editor = await open('typescript', 'const fromMenu = ‸');
     reply = '1;';
 
-    await pickFirstItem('localAutocomplete.showMenu');
+    await pickFirstItem('localAiAutocomplete.showMenu');
     assert.equal(await acceptSuggestion(editor, 1000), false);
     assert.equal(asked('fromMenu').length, 0);
 
-    await pickFirstItem('localAutocomplete.showMenu');
+    await pickFirstItem('localAiAutocomplete.showMenu');
     assert.equal(await acceptSuggestion(editor), true);
     assert.equal(editor.document.getText(), 'const fromMenu = 1;');
   });
@@ -192,18 +192,18 @@ describe('Local Autocomplete in VS Code', () => {
     const editor = await open('typescript', 'const byLanguage = ‸');
     reply = '2;';
 
-    await vscode.commands.executeCommand('localAutocomplete.toggleLanguage');
+    await vscode.commands.executeCommand('localAiAutocomplete.toggleLanguage');
     assert.deepEqual(settings().get('disabledLanguages'), ['typescript']);
     assert.equal(await acceptSuggestion(editor, 1000), false);
     assert.equal(asked('byLanguage').length, 0);
 
-    await vscode.commands.executeCommand('localAutocomplete.toggleFile');
+    await vscode.commands.executeCommand('localAiAutocomplete.toggleFile');
     await refocusEditor();
     assert.equal(await acceptSuggestion(editor), true);
     assert.equal(editor.document.getText(), 'const byLanguage = 2;');
 
-    await vscode.commands.executeCommand('localAutocomplete.toggleFile');
-    await vscode.commands.executeCommand('localAutocomplete.toggleLanguage');
+    await vscode.commands.executeCommand('localAiAutocomplete.toggleFile');
+    await vscode.commands.executeCommand('localAiAutocomplete.toggleLanguage');
     assert.equal(settings().inspect('disabledLanguages')?.globalValue, undefined);
   });
 
@@ -211,12 +211,12 @@ describe('Local Autocomplete in VS Code', () => {
     const editor = await open('python', 'everywhere = ‸');
     reply = '3';
 
-    await vscode.commands.executeCommand('localAutocomplete.toggleEverywhere');
+    await vscode.commands.executeCommand('localAiAutocomplete.toggleEverywhere');
     assert.equal(settings().get('enable'), false);
     assert.equal(await acceptSuggestion(editor, 1000), false);
     assert.equal(asked('everywhere').length, 0);
 
-    await vscode.commands.executeCommand('localAutocomplete.toggleEverywhere');
+    await vscode.commands.executeCommand('localAiAutocomplete.toggleEverywhere');
     assert.equal(settings().inspect('enable')?.globalValue, undefined);
     await refocusEditor();
     assert.equal(await acceptSuggestion(editor), true);
@@ -225,11 +225,11 @@ describe('Local Autocomplete in VS Code', () => {
 
   it('offers a command that drafts a commit message', async () => {
     const commands = await vscode.commands.getCommands(true);
-    assert.ok(commands.includes('localAutocomplete.generateCommitMessage'));
+    assert.ok(commands.includes('localAiAutocomplete.generateCommitMessage'));
   });
 
   it('picks a model from the ones on the server', async () => {
-    await pickFirstItem('localAutocomplete.selectModel');
+    await pickFirstItem('localAiAutocomplete.selectModel');
     assert.equal(settings().get('model'), 'starcoder2:3b');
   });
 

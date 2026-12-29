@@ -3,9 +3,9 @@ import type { FimTemplateSetting } from './fim';
 import type { MultilineMode } from './postprocess';
 import type { StatusBarDisplay } from './status';
 
-export const SECTION = 'localAutocomplete';
+export const SECTION = 'localAiAutocomplete';
 
-/** Every `localAutocomplete.*` key the extension reads, already validated. */
+/** Every `localAiAutocomplete.*` key the extension reads, already validated. */
 export interface Settings {
   provider: ProviderId;
   endpoint: string;

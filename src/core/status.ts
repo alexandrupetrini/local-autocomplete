@@ -44,7 +44,7 @@ export function describeStatus(input: StatusInput): StatusView {
     summary = input.file ? `Enabled for ${input.file.name}` : 'Enabled';
   }
 
-  const tooltip = [`Local Autocomplete: ${summary}`, `Model: ${input.model} on ${input.server}`];
+  const tooltip = [`Local AI Autocomplete: ${summary}`, `Model: ${input.model} on ${input.server}`];
   if (input.error && !disabled) tooltip.push(`Last error: ${input.error}`);
   tooltip.push('Click for options');
 

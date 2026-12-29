@@ -41,7 +41,7 @@ export class CommitMessages implements vscode.Disposable {
   async run(argument?: unknown): Promise<void> {
     if (!readSettings().commitMessage) {
       void vscode.window.showInformationMessage(
-        'Local Autocomplete: commit messages are turned off. Enable localAutocomplete.commitMessage to use them.',
+        'Local AI Autocomplete: commit messages are turned off. Enable localAiAutocomplete.commitMessage to use them.',
       );
       return;
     }
@@ -56,7 +56,7 @@ export class CommitMessages implements vscode.Disposable {
     if (git === 'missing' || git === 'disabled') {
       const why =
         git === 'missing' ? 'the built-in Git extension is not available' : 'Git is turned off in this workspace';
-      void vscode.window.showInformationMessage(`Local Autocomplete can't read the diff: ${why}.`);
+      void vscode.window.showInformationMessage(`Local AI Autocomplete can't read the diff: ${why}.`);
       return;
     }
 
@@ -74,7 +74,7 @@ export class CommitMessages implements vscode.Disposable {
 
     let repo: GitRepository | undefined;
     if (choice.kind === 'none') {
-      void vscode.window.showInformationMessage('Local Autocomplete: open a folder that is a Git repository.');
+      void vscode.window.showInformationMessage('Local AI Autocomplete: open a folder that is a Git repository.');
       return;
     } else if (choice.kind === 'pick') {
       repo = await pickRepository(git.repositories);
@@ -113,7 +113,7 @@ export class CommitMessages implements vscode.Disposable {
       if (signal.aborted || generation !== this.generation) return;
       if (!collected) {
         void vscode.window.showInformationMessage(
-          'Local Autocomplete: nothing is staged. Stage the files this commit should include, then try again.',
+          'Local AI Autocomplete: nothing is staged. Stage the files this commit should include, then try again.',
         );
         return;
       }
@@ -160,14 +160,14 @@ export class CommitMessages implements vscode.Disposable {
       );
       this.log.trace(`Commit prompt:\n${prompt.user}\nOutput:\n${result.text}`);
       if (message === '') {
-        void vscode.window.showInformationMessage("Local Autocomplete: the model didn't return a commit message.");
+        void vscode.window.showInformationMessage("Local AI Autocomplete: the model didn't return a commit message.");
         return;
       }
 
       if (commitEditor) {
         const applied = await replaceDocument(commitEditor, message);
         if (!applied) {
-          void vscode.window.showWarningMessage('Local Autocomplete: the commit message editor could not be updated.');
+          void vscode.window.showWarningMessage('Local AI Autocomplete: the commit message editor could not be updated.');
         }
       } else {
         repo.inputBox.value = message;
@@ -183,7 +183,7 @@ export class CommitMessages implements vscode.Disposable {
       }
       const message = error instanceof Error ? error.message : String(error);
       this.log.error(message);
-      void vscode.window.showWarningMessage(`Local Autocomplete: ${message}`);
+      void vscode.window.showWarningMessage(`Local AI Autocomplete: ${message}`);
     }
   }
 }

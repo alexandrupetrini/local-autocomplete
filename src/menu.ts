@@ -56,14 +56,14 @@ export async function showMenu(
     {
       label: '$(hubot) Select model…',
       description: settings.model,
-      run: () => vscode.commands.executeCommand('localAutocomplete.selectModel'),
+      run: () => vscode.commands.executeCommand('localAiAutocomplete.selectModel'),
     },
     ...(settings.commitMessage
       ? [
           {
             label: '$(sparkle) Generate commit message',
             description: 'from the staged diff',
-            run: () => vscode.commands.executeCommand('localAutocomplete.generateCommitMessage'),
+            run: () => vscode.commands.executeCommand('localAiAutocomplete.generateCommitMessage'),
           } satisfies MenuItem,
         ]
       : []),
@@ -80,12 +80,12 @@ export async function showMenu(
     },
     {
       label: '$(output) Show log',
-      run: () => vscode.commands.executeCommand('localAutocomplete.showLog'),
+      run: () => vscode.commands.executeCommand('localAiAutocomplete.showLog'),
     },
   );
 
   const picked = await vscode.window.showQuickPick(items, {
-    title: 'Local Autocomplete',
+    title: 'Local AI Autocomplete',
     placeHolder: status.view().summary,
   });
   await picked?.run?.();
@@ -98,7 +98,7 @@ export async function showMenu(
 export async function setApiKey(apiKeys: ApiKeyStore): Promise<void> {
   const current = await apiKeys.get();
   const entered = await vscode.window.showInputBox({
-    title: 'Local Autocomplete: API Key',
+    title: 'Local AI Autocomplete: API Key',
     prompt: 'Sent as "Authorization: Bearer …" to an OpenAI-compatible server.',
     password: true,
     ignoreFocusOut: true,
@@ -110,7 +110,7 @@ export async function setApiKey(apiKeys: ApiKeyStore): Promise<void> {
     return;
   }
   await apiKeys.set(entered);
-  void vscode.window.showInformationMessage('Local Autocomplete: API key saved in your keychain.');
+  void vscode.window.showInformationMessage('Local AI Autocomplete: API key saved in your keychain.');
 }
 
 export async function selectModel(log: vscode.LogOutputChannel, apiKeys: ApiKeyStore): Promise<void> {
@@ -125,13 +125,13 @@ export async function selectModel(log: vscode.LogOutputChannel, apiKeys: ApiKeyS
   } catch (error) {
     const message = error instanceof BackendError ? error.message : String(error);
     log.error(`Listing models failed: ${message}`);
-    void vscode.window.showErrorMessage(`Local Autocomplete couldn't list the models on ${server}: ${message}`);
+    void vscode.window.showErrorMessage(`Local AI Autocomplete couldn't list the models on ${server}: ${message}`);
     return;
   }
 
   if (models.length === 0) {
     const hint = settings.provider === 'ollama' ? ` Download one with "ollama pull ${settings.model}".` : '';
-    void vscode.window.showInformationMessage(`Local Autocomplete: no models found on ${server}.${hint}`);
+    void vscode.window.showInformationMessage(`Local AI Autocomplete: no models found on ${server}.${hint}`);
     return;
   }
 
@@ -142,7 +142,7 @@ export async function selectModel(log: vscode.LogOutputChannel, apiKeys: ApiKeyS
     return { label: name, description: notes.join(' · ') };
   });
   const picked = await vscode.window.showQuickPick(items, {
-    title: 'Local Autocomplete: Select Model',
+    title: 'Local AI Autocomplete: Select Model',
     placeHolder: `Models on ${server}`,
   });
   if (picked) await updateSetting('model', picked.label);

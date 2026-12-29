@@ -77,7 +77,7 @@ export class LocalCompletionProvider implements vscode.InlineCompletionItemProvi
       this.warnedAboutFormatFor = settings.model;
       this.log.warn(
         `No known fill-in-the-middle format for "${settings.model}", using Qwen's. ` +
-          'If completions look wrong, set localAutocomplete.fimTemplate.',
+          'If completions look wrong, set localAiAutocomplete.fimTemplate.',
       );
     }
     const stop = [...fim.format.stop, ...settings.stopSequences, ...(plan.multiline ? [] : ['\n'])];
@@ -145,9 +145,9 @@ export class LocalCompletionProvider implements vscode.InlineCompletionItemProvi
       if (this.warnedAboutContextFor !== key) {
         this.warnedAboutContextFor = key;
         this.log.warn(
-          `The prompt needs about ${needed} tokens, but localAutocomplete.maxContextTokens is ` +
+          `The prompt needs about ${needed} tokens, but localAiAutocomplete.maxContextTokens is ` +
             `${settings.maxContextTokens}. The server will drop the oldest part of the prompt, which usually ` +
-            'means unusable completions: lower localAutocomplete.maxPrefixChars, or raise maxContextTokens ' +
+            'means unusable completions: lower localAiAutocomplete.maxPrefixChars, or raise maxContextTokens ' +
             'if your model can take it.',
         );
       }

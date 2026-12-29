@@ -17,14 +17,14 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
-      - run: npm run package -- --out local-autocomplete.vsix
+      - run: npm run package -- --out local-ai-autocomplete.vsix
       - uses: actions/upload-artifact@v4
         with:
-          name: local-autocomplete-vsix
-          path: local-autocomplete.vsix
+          name: local-ai-autocomplete-vsix
+          path: local-ai-autocomplete.vsix
       - name: Attach the vsix to the release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$GITHUB_REF_NAME" --generate-notes --confirm local-autocomplete.vsix \
-            || gh release upload "$GITHUB_REF_NAME" local-autocomplete.vsix --clobber
+          gh release create "$GITHUB_REF_NAME" --generate-notes --confirm local-ai-autocomplete.vsix \
+            || gh release upload "$GITHUB_REF_NAME" local-ai-autocomplete.vsix --clobber
