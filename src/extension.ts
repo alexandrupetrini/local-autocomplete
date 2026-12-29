@@ -13,7 +13,7 @@ import { StatusBar } from './statusBar';
 const SERVER_SETTINGS = ['provider', 'endpoint', 'model'];
 
 export function activate(context: vscode.ExtensionContext): void {
-  const log = vscode.window.createOutputChannel('Local Autocomplete', { log: true });
+  const log = vscode.window.createOutputChannel('Local AI Autocomplete', { log: true });
   const enablement = new EnablementStore(context.globalState);
   const apiKeys = new ApiKeyStore(context.secrets, log);
   const status = new StatusBar(enablement);
@@ -27,7 +27,7 @@ export function activate(context: vscode.ExtensionContext): void {
   const forActiveFile = (action: (document: vscode.TextDocument) => Promise<void>) => async () => {
     const document = vscode.window.activeTextEditor?.document;
     if (document && isSupported(document)) await action(document);
-    else void vscode.window.showInformationMessage('Local Autocomplete: open a file first.');
+    else void vscode.window.showInformationMessage('Local AI Autocomplete: open a file first.');
   };
 
   context.subscriptions.push(
@@ -37,10 +37,7 @@ export function activate(context: vscode.ExtensionContext): void {
     apiKeys,
     commitMessages,
     vscode.languages.registerInlineCompletionItemProvider(SUPPORTED_DOCUMENTS, provider),
-    enablement.onDidChange(() => {
-      // The old ghost text was computed for the text before the toggle.
-      void vscode.commands.executeCommand('editor.action.inlineSuggest.hide');
-    }),
+
     vscode.workspace.onDidChangeConfiguration((event) => {
       if (!event.affectsConfiguration(SECTION)) return;
       provider.clearCache();
@@ -52,15 +49,15 @@ export function activate(context: vscode.ExtensionContext): void {
       reporter.reset();
     }),
 
-    vscode.commands.registerCommand('localAutocomplete.showMenu', () =>
+    vscode.commands.registerCommand('localAiAutocomplete.showMenu', () =>
       showMenu(enablement, status, apiKeys, context.extension.id),
     ),
     vscode.commands.registerCommand(
-      'localAutocomplete.toggleFile',
+      'localAiAutocomplete.toggleFile',
       forActiveFile((document) => enablement.toggleFile(document)),
     ),
     vscode.commands.registerCommand(
-      'localAutocomplete.toggleLanguage',
+      'localAiAutocomplete.toggleLanguage',
       forActiveFile((document) =>
         enablement.setLanguageEnabled(
           document.languageId,
@@ -69,15 +66,20 @@ export function activate(context: vscode.ExtensionContext): void {
         ),
       ),
     ),
-    vscode.commands.registerCommand('localAutocomplete.toggleEverywhere', () =>
+    vscode.commands.registerCommand('localAiAutocomplete.toggleEverywhere', () =>
       enablement.setEnabledEverywhere(!enablement.enabledEverywhere()),
     ),
-    vscode.commands.registerCommand('localAutocomplete.selectModel', () => selectModel(log, apiKeys)),
-    vscode.commands.registerCommand('localAutocomplete.generateCommitMessage', (argument?: unknown) =>
+    vscode.commands.registerCommand('localAiAutocomplete.selectModel', () => selectModel(log, apiKeys)),
+    vscode.commands.registerCommand('localAiAutocomplete.triggerCompletion', () => {
+      const editor = vscode.window.activeTextEditor;
+      if (editor && isSupported(editor.document))
+        void vscode.commands.executeCommand('editor.action.inlineSuggest.trigger');
+    }),
+    vscode.commands.registerCommand('localAiAutocomplete.generateCommitMessage', (argument?: unknown) =>
       commitMessages.run(argument),
     ),
-    vscode.commands.registerCommand('localAutocomplete.setApiKey', () => setApiKey(apiKeys)),
-    vscode.commands.registerCommand('localAutocomplete.forgetFileSettings', () => enablement.forgetFileSettings()),
-    vscode.commands.registerCommand('localAutocomplete.showLog', () => log.show()),
+    vscode.commands.registerCommand('localAiAutocomplete.setApiKey', () => setApiKey(apiKeys)),
+    vscode.commands.registerCommand('localAiAutocomplete.forgetFileSettings', () => enablement.forgetFileSettings()),
+    vscode.commands.registerCommand('localAiAutocomplete.showLog', () => log.show()),
   );
 }

@@ -46,7 +46,7 @@ export class RequestReporter {
     const server = describeServer(settings);
     if (error.kind === 'model-not-found') {
       const pull = settings.provider === 'ollama' ? `ollama pull ${settings.model}` : undefined;
-      const message = `Local Autocomplete: model "${settings.model}" was not found on ${server}.`;
+      const message = `Local AI Autocomplete: model "${settings.model}" was not found on ${server}.`;
       const choice = pull
         ? await vscode.window.showWarningMessage(
             `${message} Download it with "${pull}".`,
@@ -55,7 +55,7 @@ export class RequestReporter {
           )
         : await vscode.window.showWarningMessage(message, 'Select Model');
       if (choice === 'Copy Command' && pull) await vscode.env.clipboard.writeText(pull);
-      if (choice === 'Select Model') await vscode.commands.executeCommand('localAutocomplete.selectModel');
+      if (choice === 'Select Model') await vscode.commands.executeCommand('localAiAutocomplete.selectModel');
       return;
     }
 
@@ -63,9 +63,9 @@ export class RequestReporter {
       const commit = source === 'commit';
       const choice = await vscode.window.showWarningMessage(
         commit
-          ? `Local Autocomplete: the diff does not fit the context of ${server}. ` +
-              'Lower localAutocomplete.commitMessageMaxDiffChars, or raise localAutocomplete.maxContextTokens.'
-          : `Local Autocomplete: the prompt does not fit the context of ${server}, which was sent up to ` +
+          ? `Local AI Autocomplete: the diff does not fit the context of ${server}. ` +
+              'Lower localAiAutocomplete.commitMessageMaxDiffChars, or raise localAiAutocomplete.maxContextTokens.'
+          : `Local AI Autocomplete: the prompt does not fit the context of ${server}, which was sent up to ` +
               `${settings.maxPrefixChars} characters before the cursor.`,
         ...(commit ? [] : ['Halve the Context']),
         'Open Settings',
@@ -81,8 +81,8 @@ export class RequestReporter {
 
     const message =
       error.kind === 'unreachable'
-        ? `Local Autocomplete can't reach ${server}. ${settings.provider === 'ollama' ? 'Is Ollama running?' : 'Is the server running?'}`
-        : `Local Autocomplete: ${error.message}`;
+        ? `Local AI Autocomplete can't reach ${server}. ${settings.provider === 'ollama' ? 'Is Ollama running?' : 'Is the server running?'}`
+        : `Local AI Autocomplete: ${error.message}`;
     const choice = await vscode.window.showWarningMessage(message, 'Open Settings', 'Show Log');
     if (choice === 'Open Settings') await this.openSettings();
     if (choice === 'Show Log') this.log.show();

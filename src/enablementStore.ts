@@ -13,12 +13,13 @@ const MAX_FILE_SETTINGS = 200;
 
 /** Editors that get completions. Output panes, diff views, the commit message box, etc. do not. */
 export const SUPPORTED_DOCUMENTS: vscode.DocumentSelector = [
-  { scheme: 'file' },
-  { scheme: 'untitled' },
-  { scheme: 'vscode-notebook-cell' },
-  { scheme: 'vscode-remote' },
-  { scheme: 'vscode-userdata' },
-  { scheme: 'vscode-vfs' },
+  { scheme: '*' }
+  // { scheme: 'file' },
+  // { scheme: 'untitled' },
+  // { scheme: 'vscode-notebook-cell' },
+  // { scheme: 'vscode-remote' },
+  // { scheme: 'vscode-userdata' },
+  // { scheme: 'vscode-vfs' },
 ];
 
 export function isSupported(document: vscode.TextDocument): boolean {
@@ -125,6 +126,9 @@ export class EnablementStore implements vscode.Disposable {
   }
 
   async forgetFileSettings(): Promise<void> {
+    const hadStored = this.storage.get(FILE_SETTINGS_KEY) !== undefined;
+    const hadUntitled = this.untitledFileSettings.size > 0;
+    if (!hadStored && !hadUntitled) return;
     this.untitledFileSettings.clear();
     await this.storage.update(FILE_SETTINGS_KEY, undefined);
     this.changed.fire();

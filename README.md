@@ -1,4 +1,6 @@
-# Local Autocomplete
+# Local AI Autocomplete
+
+This is a fork of [ChakyiuLI.local-autocomplete](https://marketplace.visualstudio.com/items?itemName=ChakyiuLI.local-autocomplete) on the VS Code Marketplace.
 
 Inline code completions in VS Code from a model that runs on your own machine — Ollama, LM Studio, `llama-server` (llama.cpp), vLLM, LocalAI. Nothing leaves your computer, and there is no subscription.
 
@@ -21,9 +23,9 @@ Anything from ~1.5B up works; bigger models are better but slower. The default s
 
 ## Quick start
 
-Install the extension, start your server, then open the status bar item (bottom right, `✨ Autocomplete`) and pick **Select model…**. That's it — completions appear as ghost text as you type; press `Tab` to accept.
+Install the extension, start your server, then open the status bar item (bottom right, `✨ Autocomplete`) and pick **Select model…**. That's it — completions appear as ghost text as you type; press `Tab` to accept. Press `Alt+Enter` to request a completion at any time; the shortcut is changeable in Settings > Keyboard Shortcuts (`Local AI Autocomplete: Trigger Completion`).
 
-If the server is not on the default port, set `localAutocomplete.provider` and `localAutocomplete.endpoint`:
+If the server is not on the default port, set `localAiAutocomplete.provider` and `localAiAutocomplete.endpoint`:
 
 | Server | provider | endpoint |
 | --- | --- | --- |
@@ -62,23 +64,24 @@ at all; if it spends the whole budget thinking, the extension says so instead of
 
 Three switches, most specific wins:
 
-1. **Everywhere** — `localAutocomplete.enable`. Off means off: no request is made, whatever the other settings say.
-2. **Per language** — `localAutocomplete.disabledLanguages`, e.g. `["markdown", "plaintext"]`.
+1. **Everywhere** — `localAiAutocomplete.enable`. Off means off: no request is made, whatever the other settings say.
+2. **Per language** — `localAiAutocomplete.disabledLanguages`, e.g. `["markdown", "plaintext"]`.
 3. **Per file** — remembered in extension storage, keyed by the file's URI. A notebook cell belongs to its notebook. Overrides for files that are deleted or renamed are dropped automatically, and only the 200 most recent files are kept.
 
-The status bar shows which switch decided the current file, and clicking it opens a menu with the three toggles, model selection, the API key, settings and the log. If you would rather not see it, set `localAutocomplete.showStatusBar` to `iconOnly` or `hidden`. The same actions are commands:
+The status bar shows which switch decided the current file, and clicking it opens a menu with the three toggles, model selection, the API key, settings and the log. If you would rather not see it, set `localAiAutocomplete.showStatusBar` to `iconOnly` or `hidden`. The same actions are commands:
 
 | Command | What it does |
 | --- | --- |
-| `Local Autocomplete: Show Menu` | The status bar menu |
-| `Local Autocomplete: Toggle Everywhere` | Flips `localAutocomplete.enable` |
-| `Local Autocomplete: Toggle for Current Language` | Adds/removes the language in `disabledLanguages` |
-| `Local Autocomplete: Toggle for Current File` | Overrides for this file only |
-| `Local Autocomplete: Select Model` | Lists the models on the server and sets `localAutocomplete.model` |
-| `Local Autocomplete: Generate Commit Message` | Drafts a commit message from the git diff. Also the sparkle button in the Source Control title bar |
-| `Local Autocomplete: Set API Key` | Stores a bearer token in your OS keychain (also clears the deprecated setting) |
-| `Local Autocomplete: Forget All Per-File Settings` | Drops every per-file override |
-| `Local Autocomplete: Show Log` | Opens the output channel |
+| `Local AI Autocomplete: Show Menu` | The status bar menu |
+| `Local AI Autocomplete: Toggle Everywhere` | Flips `localAiAutocomplete.enable` |
+| `Local AI Autocomplete: Toggle for Current Language` | Adds/removes the language in `disabledLanguages` |
+| `Local AI Autocomplete: Toggle for Current File` | Overrides for this file only |
+| `Local AI Autocomplete: Select Model` | Lists the models on the server and sets `localAiAutocomplete.model` |
+| `Local AI Autocomplete: Trigger Completion` | Requests an inline completion at the cursor. Default shortcut is `Alt+Enter`; change it in Settings > Keyboard Shortcuts (command id `localAiAutocomplete.triggerCompletion`). |
+| `Local AI Autocomplete: Generate Commit Message` | Drafts a commit message from the git diff. Also the sparkle button in the Source Control title bar |
+| `Local AI Autocomplete: Set API Key` | Stores a bearer token in your OS keychain (also clears the deprecated setting) |
+| `Local AI Autocomplete: Forget All Per-File Settings` | Drops every per-file override |
+| `Local AI Autocomplete: Show Log` | Opens the output channel |
 
 Per-language and everywhere state are settings, so they sync across machines and can be set per workspace. Per-file choices are not.
 
@@ -99,7 +102,7 @@ Set `commitMessageModel` to an instruct model. The default completion model is a
 | `provider` | `ollama` | `ollama`, `openai-compatible` or `openai-chat` (machine scope) |
 | `endpoint` | `""` | Base URL; empty for the provider default (machine scope) |
 | `model` | `qwen2.5-coder:1.5b-base` | Name as the server knows it |
-| `apiKey` | — | **Deprecated:** the bearer token now lives in your OS keychain — use `Local Autocomplete: Set API Key`. A value already in settings is migrated on startup and the setting is cleared. |
+| `apiKey` | — | **Deprecated:** the bearer token now lives in your OS keychain — use `Local AI Autocomplete: Set API Key`. A value already in settings is migrated on startup and the setting is cleared. |
 | `fimTemplate` | `auto` | `auto`, `qwen`, `codellama`, `deepseek`, `starcoder`, `codegemma`, `codestral`, `custom` |
 | `customFimTemplate` | `<|fim_prefix|>{prefix}<|fim_suffix|>{suffix}<|fim_middle|>` | Used when `fimTemplate` is `custom`; must contain `{prefix}` |
 | `stopSequences` | `[]` | Extra sequences that end a completion |
@@ -121,7 +124,7 @@ Set `commitMessageModel` to an instruct model. The default completion model is a
 `multiline`, `maxTokens`, `temperature`, `debounceMs`, `maxPrefixChars` and `maxSuffixChars` are language-overridable, so a `[python]` block in `settings.json` can ask for longer completions in Python than in JSON:
 
 ```json
-{ "localAutocomplete.maxTokens": 64, "[python]": { "localAutocomplete.maxTokens": 256 } }
+{ "localAiAutocomplete.maxTokens": 64, "[python]": { "localAiAutocomplete.maxTokens": 256 } }
 ```
 
 `fimTemplate: auto` recognises the format from the model name. Each family is trained on its own special tokens, and a mismatch gives poor or empty completions — if the log says the format was guessed, set it explicitly.
@@ -134,7 +137,7 @@ Set `commitMessageModel` to an instruct model. The default completion model is a
 - **Single-line completions may overwrite the rest of the line** when it appears in order inside the completion, which avoids duplicated auto-closed brackets and quotes.
 - **Recent completions are cached** (64 entries) keyed by the text around the cursor: typing the start of a suggestion, or deleting back to where it was made, is answered without asking the model again.
 - **The prompt is cut at whole lines** so its start stays put while you type, which lets the server reuse its prompt cache.
-- **Completions stream** (`localAutocomplete.stream`). The first characters appear as soon as the server sends them, and the request is closed the moment the completion cannot change any more — a stop sequence landed, or the block clearly ended. Turn it off to get one response back, which is what a server that does not support streaming needs.
+- **Completions stream** (`localAiAutocomplete.stream`). The first characters appear as soon as the server sends them, and the request is closed the moment the completion cannot change any more — a stop sequence landed, or the block clearly ended. Turn it off to get one response back, which is what a server that does not support streaming needs.
 - **The context window is requested, not assumed.** Ollama defaults to 4096 tokens and silently drops the *start* of a longer prompt, which cuts off the `<|fim_prefix|>` marker and produces nonsense. When the prompt needs more, the extension asks for a bigger `num_ctx` (up to `maxContextTokens`) and logs what it did. If a server still refuses, the notification tells you to shrink `maxPrefixChars`.
 - **Requests are cancelled as soon as you keep typing,** and give up after `timeoutMs`. The first failure of each kind raises one notification (with *Copy Command* for a missing Ollama model, *Open Settings*, *Show Log*); later ones only mark the status bar and the log, so a stopped server does not pop up on every keystroke.
 - Completions are offered in normal editors, notebook cells, remote and virtual workspaces — not in output panes, diff views or the commit message box. Untrusted workspaces are supported; nothing is sent anywhere but to the server you configured.
@@ -149,7 +152,7 @@ npm test                 # unit tests (node --test)
 npm run test:integration # real VS Code via vscode-test
 npm run format           # prettier --write
 npm run format:check     # prettier --check, run by CI
-npm run package          # -> local-autocomplete-<version>.vsix
+npm run package          # -> local-ai-autocomplete-<version>.vsix
 ```
 
 The integration test starts a stub Ollama server in-process (`/api/generate` and `/api/tags`), so it needs no local model. To run it against your installed VS Code instead of downloading one:

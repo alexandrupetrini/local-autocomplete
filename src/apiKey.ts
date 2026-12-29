@@ -68,8 +68,8 @@ export class ApiKeyStore implements vscode.Disposable {
     await clearLegacyApiKey();
     this.log.info(
       stored === undefined
-        ? 'Moved localAutocomplete.apiKey out of your settings file and into secret storage.'
-        : 'Ignored the plaintext localAutocomplete.apiKey in your settings file in favour of the stored key, ' +
+        ? 'Moved localAiAutocomplete.apiKey out of your settings file and into secret storage.'
+        : 'Ignored the plaintext localAiAutocomplete.apiKey in your settings file in favour of the stored key, ' +
             'and removed the setting.',
     );
   }

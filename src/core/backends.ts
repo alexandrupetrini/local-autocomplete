@@ -445,7 +445,7 @@ function chatMessageText(baseUrl: string, path: string, choice: Record<string, u
 function noMessageContent(baseUrl: string, path: string, reasoning: boolean): BackendError {
   return new BackendError(
     'invalid-response',
-    `${baseUrl}${path} returned no message content${reasoning ? ', only reasoning text: raise localAutocomplete.maxTokens or use a base completion model' : ''}`,
+    `${baseUrl}${path} returned no message content${reasoning ? ', only reasoning text: raise localAiAutocomplete.maxTokens or use a base completion model' : ''}`,
   );
 }
 
@@ -604,7 +604,7 @@ const CONTEXT_OVERFLOW_PATTERN =
   /context length|too many tokens|maximum context|context window|num_ctx|input is too long/i;
 
 const CHAT_ONLY_HINT =
-  '. This server has no /v1/completions endpoint: if it answers /v1/chat/completions, set localAutocomplete.provider to "openai-chat"';
+  '. This server has no /v1/completions endpoint: if it answers /v1/chat/completions, set localAiAutocomplete.provider to "openai-chat"';
 
 function errorForStatus(baseUrl: string, path: string, status: number, text: string): BackendError {
   const detail = errorMessageFrom(text) ?? (text.trim().slice(0, 200) || 'no details');
