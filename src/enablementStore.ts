@@ -126,6 +126,9 @@ export class EnablementStore implements vscode.Disposable {
   }
 
   async forgetFileSettings(): Promise<void> {
+    const hadStored = this.storage.get(FILE_SETTINGS_KEY) !== undefined;
+    const hadUntitled = this.untitledFileSettings.size > 0;
+    if (!hadStored && !hadUntitled) return;
     this.untitledFileSettings.clear();
     await this.storage.update(FILE_SETTINGS_KEY, undefined);
     this.changed.fire();

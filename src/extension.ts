@@ -37,10 +37,7 @@ export function activate(context: vscode.ExtensionContext): void {
     apiKeys,
     commitMessages,
     vscode.languages.registerInlineCompletionItemProvider(SUPPORTED_DOCUMENTS, provider),
-    enablement.onDidChange(() => {
-      // The old ghost text was computed for the text before the toggle.
-      void vscode.commands.executeCommand('editor.action.inlineSuggest.hide');
-    }),
+
     vscode.workspace.onDidChangeConfiguration((event) => {
       if (!event.affectsConfiguration(SECTION)) return;
       provider.clearCache();
